@@ -82,10 +82,10 @@ build time, not at runtime.
 | Health check path | `GET /health` → `{"status":"ok"}` | `server/index.js` |
 | Listens on | `process.env.PORT` (defaults to `5000`) | `server/index.js` |
 
-`server/package.json` declares no `engines` field, so the platform's default Node
-version applies unless explicitly configured. `document.controller.js` relies on
-Node's built-in global `fetch`, which requires **Node ≥18** — set the platform's Node
-version explicitly rather than assuming the default satisfies this.
+`server/package.json` requires `^22.24.0 || ^24.24.0 || >=26.15.1` (the releases that
+carry the December 2026 Node.js security fixes; older lines are end-of-life). Set the
+platform's Node version explicitly, matching `.nvmrc`: `engines` only warns on install
+unless the platform enforces it, and the default may be an unpatched release.
 
 ### Required environment variables (verbatim from `server/.env.example`)
 
@@ -308,9 +308,7 @@ Notes:
   - [ ] ai-service's `SERVER_ORIGIN` → deployed server URL.
   - [ ] Client's `VITE_API_URL` / `VITE_SOCKET_URL` → deployed server URL.
 - [ ] **Node runtime version** explicitly set on the server's hosting platform to
-      Node ≥18 (no `engines` field exists in `server/package.json` to enforce this
-      automatically), since `document.controller.js` depends on the built-in global
-      `fetch`.
+      the version in `.nvmrc` (a patched release allowed by `engines`).
 - [ ] **AI-service start command** uses the production form
       (`uvicorn main:app --host 0.0.0.0 --port $PORT`), not the README's `--reload`
       dev command.
