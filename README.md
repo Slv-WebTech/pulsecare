@@ -115,7 +115,7 @@ pulsecare/
 
 ## Quick start
 
-**Prerequisites:** Node 18+, PostgreSQL 14+ (with the bundled `btree_gist` and `pg_trgm` extensions), Python 3.11+.
+**Prerequisites:** Node 24.24.0+ (see `.nvmrc`; 22.24.0+ and 26.15.1+ also work), PostgreSQL 14+ (with the bundled `btree_gist` and `pg_trgm` extensions), Python 3.11+.
 For AI features: [Ollama](https://ollama.com) with a vision model. For document upload: a [Cloudinary](https://cloudinary.com) account.
 
 ```bash

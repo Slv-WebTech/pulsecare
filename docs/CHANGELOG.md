@@ -8,6 +8,13 @@ no external consumers) — version numbers below are informational.
 
 ## [Unreleased]
 
+### 2026-12-21: Node.js and dependency security updates
+
+- Node pinned to 24.24.0 (`.nvmrc`, used by CI); `engines` is now `^22.24.0 || ^24.24.0 || >=26.15.1` in `server` and `client`.
+- Server: multer 1 → 2, plus patched `express`, `socket.io`, `cloudinary` and transitive packages.
+- Client: react-router-dom 6 → 7, vite 5 → 6, vitest 2 → 4, patched `axios`.
+- `npm audit`: server 7 → 0, client 14 → 0.
+
 ### 2026-11-20: QA pass, security hardening, scheduling and branding
 
 Full detail and test evidence: [`QA-REPORT.md`](./QA-REPORT.md).
